@@ -12,7 +12,7 @@ uint64_t Perft::run_fast(int depth) {
         return 1ULL;
     }
 
-    Movelist move_list = generate_moves(p_);
+    Movelist move_list = generate_legal_moves(p_);
     if (depth == 1)
         return static_cast<uint64_t>(move_list.size());
 
@@ -55,7 +55,7 @@ uint64_t Perft::run_fast(int depth) {
 }
 
 uint64_t Perft::run_debug(int depth) {
-    Movelist move_list = generate_moves(p_);
+    Movelist move_list = generate_legal_moves(p_);
 
     uint64_t nodes = 0;
     for (auto m : move_list) {
@@ -79,11 +79,11 @@ PerftResults Perft::run(int depth) {
 }
 
 uint64_t Perft::run_wrapped(int depth) {
-    Movelist move_list = generate_moves(p_);
+    Movelist move_list = generate_legal_moves(p_);
 
     if (depth == 0) {
-        Color checked = p_.side_to_move == Color::White ? Color::Black : Color::White;
-        if (p_.is_check(checked)) {
+        Color checked = !p_.side_to_move;
+        if (p_.is_in_check(checked)) {
             res.number_of_checks++;
         }
         if (move_list.size() == 0) {

@@ -191,10 +191,16 @@ void Position::remove_castling_right(CastlingRights r) {
     );
 }
 
-bool Position::is_check(Color c) {
+bool Position::is_in_check(Color c) {
     if (c == Color::White)
         return is_square_attacked(white_kings.msb(), Color::Black);
     return is_square_attacked(black_kings.msb(), Color::White);
+}
+
+bool Position::is_legal() {
+    Color c = !side_to_move;
+    if (is_in_check(c)) return false;
+    return true;
 }
 
 bool Position::is_square_attacked(const Square sq, Color attacking_col) {
@@ -304,15 +310,8 @@ bool Position::is_square_attacked(const Square sq, Color attacking_col) {
 }
 
 bool Position::has_legal_move() {
-    Movelist ml = generate_moves(*this);
-    for (auto m : ml) {
-        Movelog log = make_move(m);
-        if (log) {
-            unmake_move(log);
-            return true;
-        }
-    }
-    return false;
+    Movelist ml = generate_legal_moves(*this);
+    return ml.size() > 0;
 }
 
 bool Position::is_threefold_repetition() {
@@ -335,7 +334,7 @@ GameResult Position::game_result() {
     if (hasLegalMove)
         return GameResult::Ongoing;
 
-    if (is_check(side_to_move))
+    if (is_in_check(side_to_move))
         return GameResult::Checkmate;
 
     return GameResult::Stalemate;

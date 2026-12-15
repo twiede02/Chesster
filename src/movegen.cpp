@@ -491,8 +491,13 @@ void generate_king_moves(Movelist &res, Position &p) {
     }
 }
 
-Movelist generate_moves(Position &p) {
+Movelist generate_pseudo_moves(Position &p) {
+
     Movelist res;
+
+    // we dont generate even pseudo-legal moves on illegal positions
+    if (!p.is_legal())
+        return res;
 
     generate_pawn_moves(res, p);
     generate_knight_moves(res, p);
@@ -501,32 +506,28 @@ Movelist generate_moves(Position &p) {
     generate_queen_moves(res, p);
     generate_king_moves(res, p);
 
-    // return res;
+    return res;
+}
 
-    print_position(p);
-
+Movelist generate_legal_moves(Position &p) {
     Movelist legal_moves;
-    for (auto m : res) {
+    Movelist pseudo = generate_pseudo_moves(p);
+
+    for (auto m : pseudo) {
         Movelog log = p.make_move(m);
-        Color c = !p.side_to_move;
-        if (!p.is_check(c)) {
+        if (p.is_legal()) {
             legal_moves.add(m);
-            // std::cout << "ok ";
-            print_move(m);
-        } else {
-            std::cout << "illegal ";
-            print_move(m);
-            // print_position(p);
+            // print_move(m);
         }
         p.unmake_move(log);
     }
-    std::cout << "movegen done" << std::endl << std::endl;
 
     return legal_moves;
 }
 
+// TODO: revisit
 Movelist generate_captures(Position &p) {
-    Movelist moves = generate_moves(p);
+    Movelist moves = generate_legal_moves(p);
     Movelist res;
 
     for (auto &m : moves)

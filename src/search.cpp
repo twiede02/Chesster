@@ -13,7 +13,7 @@ void order_moves(Position &p, Movelist& moves) {
     Movelist no_captures;
     for (auto &m : moves) {
         auto log = p.make_move(m);
-        if (p.is_check(p.side_to_move)) {
+        if (p.is_in_check(p.side_to_move)) {
             checks.add(m);
             p.unmake_move(log);
             continue;
@@ -86,7 +86,7 @@ minimax(Position &p, int depth, Move &best_move, int starting_depth, int alpha,
 
     int max = alpha;
 
-    Movelist moves = generate_moves(p);
+    Movelist moves = generate_legal_moves(p);
     order_moves(p, moves);
     if (moves.size() == 0) {
         // basicly checks for mate

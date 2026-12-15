@@ -28,8 +28,8 @@ public:
 
     Bitboard& shift_rank_up() { val_ <<= 8; return *this; }
     Bitboard& shift_rank_down() { val_ >>= 8; return *this; }
-    Bitboard& shift_left() { val_ <<= 1; return *this; }
-    Bitboard& shift_right() { val_ >>= 1; return *this; }
+    Bitboard& shift_left() { val_ >>= 1; return *this; }
+    Bitboard& shift_right() { val_ <<= 1; return *this; }
 
     Bitboard& remove(Square sq) { val_ &= ~(1ULL << sq.value()); return *this; }
     Bitboard& add(Square sq) { val_ |= 1ULL << sq.value(); return *this; }

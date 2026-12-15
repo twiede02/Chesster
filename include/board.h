@@ -181,7 +181,8 @@ struct Position {
     void add_castling_right(CastlingRights r);
     void remove_castling_right(CastlingRights r);
 
-    bool is_check(Color c);
+    bool is_in_check(Color c);
+    bool is_legal();
     bool is_game_over();
     bool is_insufficient_material();
     bool is_50_move_draw();
