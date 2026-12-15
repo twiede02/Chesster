@@ -162,6 +162,8 @@ void generate_pawn_moves(Movelist &res, Position &p) {
         double_pushed_pawns = Bitboard(p.black_pawns).masked_by(RANK_3_TO_7);
         left_capuring_pawns = Bitboard(p.black_pawns).masked_by(RANK_3_TO_7);
         right_capuring_pawns = Bitboard(p.black_pawns).masked_by(RANK_3_TO_7);
+        // right capturing pawns for black are still viewed from the white side
+        // => its not from the pawns perspektive, the board is not rotated
 
         pushed_pawns
             .shift_rank_down()
@@ -249,7 +251,7 @@ void generate_pawn_moves(Movelist &res, Position &p) {
             Square to = right_capuring_pawns.msb_pop();
             if (p.color_table[to] != p.side_to_move) {
                 Square from = to;
-                from.shift_rank_up().shift_file_right();
+                from.shift_rank_up().shift_file_left();
                 Move m(from, to);
                 res.add(m);
             }

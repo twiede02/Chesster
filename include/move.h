@@ -37,7 +37,7 @@ class Move {
         std::uint16_t leftmost4bits = static_cast<uint16_t>(static_cast<int>(m) << 2 | static_cast<int>(p));
         move_ = static_cast<uint16_t>((leftmost4bits << 12) | ((from.value() & 0x3F) << 6) | (to.value() & 0x3F));
 
-        if (from == Square::Value::D5 && to == Square::Value::C6)
+        if (from == Square::Value::E5 && to == Square::Value::D4)
             std::cout << "bad apple" << std::endl;
     }
 
