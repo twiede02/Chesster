@@ -92,30 +92,34 @@ void generate_pawn_moves(Movelist &res, Position &p) {
                 Square left_to = to;
                 left_to.shift_file_left();
 
-                Move m;
-                m = Move(from, left_to, MoveType::Promotion, Piece::Knight);
-                res.add(m);
-                m = Move(from, left_to, MoveType::Promotion, Piece::Rook);
-                res.add(m);
-                m = Move(from, left_to, MoveType::Promotion, Piece::Bishop);
-                res.add(m);
-                m = Move(from, left_to, MoveType::Promotion, Piece::Queen);
-                res.add(m);
+                if (p.color_table[left_to] != Color::Empty) {
+                    Move m;
+                    m = Move(from, left_to, MoveType::Promotion, Piece::Knight);
+                    res.add(m);
+                    m = Move(from, left_to, MoveType::Promotion, Piece::Rook);
+                    res.add(m);
+                    m = Move(from, left_to, MoveType::Promotion, Piece::Bishop);
+                    res.add(m);
+                    m = Move(from, left_to, MoveType::Promotion, Piece::Queen);
+                    res.add(m);
+                }
             }
 
             if (from.file() < 7) {
                 Square right_to = to;
                 right_to.shift_file_right();
 
-                Move m;
-                m = Move(from, right_to, MoveType::Promotion, Piece::Knight);
-                res.add(m);
-                m = Move(from, right_to, MoveType::Promotion, Piece::Rook);
-                res.add(m);
-                m = Move(from, right_to, MoveType::Promotion, Piece::Bishop);
-                res.add(m);
-                m = Move(from, right_to, MoveType::Promotion, Piece::Queen);
-                res.add(m);
+                if (p.color_table[right_to] != Color::Empty) {
+                    Move m;
+                    m = Move(from, right_to, MoveType::Promotion, Piece::Knight);
+                    res.add(m);
+                    m = Move(from, right_to, MoveType::Promotion, Piece::Rook);
+                    res.add(m);
+                    m = Move(from, right_to, MoveType::Promotion, Piece::Bishop);
+                    res.add(m);
+                    m = Move(from, right_to, MoveType::Promotion, Piece::Queen);
+                    res.add(m);
+                }
             }
         }
 
